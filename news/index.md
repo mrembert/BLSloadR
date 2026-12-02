@@ -1,5 +1,52 @@
 # Changelog
 
+## BLSloadR 0.4.3 patch notes
+
+### Hotfix Updates
+
+This patch updates BLSloadR to better address 403 and other download
+errors with to updates.
+
+- The download logic now returns NULL and fails gracefully when 400/500
+  status errors are returned using
+  [`fread_bls()`](https://schmidtdetr.github.io/BLSloadR/reference/fread_bls.md)
+- This version incorporates logic from the development version of the
+  package enabling the user to set a BLS_USER_AGENT environment
+  variable. Using your email address as this will add it to the header
+  request sent to the BLS, which will help to avoid 403 errors in the
+  first place.
+- Documentation updates explaining the environment variables have been
+  added to the README file.
+
+## BLSloadR 0.5.2 patch notes
+
+This patch includes a critical fix to resolve rate limit issues
+downloading data from the BLS. It implements a `BLS_USER_AGENT`
+environment variable which is called to populate the file download
+requests to BLS. Users encountering a 403 error on most requests will
+need to set this environment variable to ensure smooth downloads.
+Additional documentation and warning messages will be implemented in a
+future patch.
+
+## BLSloadR 0.5.1 patch notes
+
+### Functional Enhancements
+
+[`explore_cps_characteristics()`](https://schmidtdetr.github.io/BLSloadR/reference/explore_cps_characteristics.md)
+has been upgraded with a `static` argument. When set to TRUE it will use
+a built-in data lookup table to determine available CPS subset codes.
+Because the BLS mapping files contain codes not in use in the data, this
+lookup table was built from actual CPS data and will avoid filtering to
+CPS subsets that do not exist. If this argument is not set or is set to
+FALSE, this function will continue to infer potential mapping from the
+live BLS data.
+
+`national_cps_availability` is a new data table included in the package
+containing a list and description of filters by which a user may subset
+the CPS data. When a particular data element is specified it provides a
+list of data subsetting codes, their description, and other available
+codes by which this data may be subset further.
+
 ## BLSloadR 0.5 patch notes
 
 ### Functional Enhancements

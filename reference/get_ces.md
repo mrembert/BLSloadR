@@ -17,7 +17,8 @@ get_ces(
   simplify_table = TRUE,
   suppress_warnings = TRUE,
   return_diagnostics = FALSE,
-  cache = check_bls_cache_env()
+  cache = check_bls_cache_env(),
+  user_agent = NULL
 )
 ```
 
@@ -27,23 +28,23 @@ get_ces(
 
   Character vector of state abbreviations to download (e.g., c("MA",
   "NY", "CA")). If specified, downloads only these states (all
-  industries, all years). Cannot be combined with industry_filter or
-  current_year_only. Use \`list_ces_states()\` to see all available
-  states.
+  industries, all years). Can be combined with current_year_only to
+  filter to specific states. Use \`list_ces_states()\` to see all
+  available states.
 
 - industry_filter:
 
   Character string specifying industry category to download. If
-  specified, downloads this industry for all states (2007-present).
-  Cannot be combined with states or current_year_only. Use
+  specified, downloads this industry for all states (2007-present). Can
+  be combined with current_year_only to filter to specific industry. Use
   \`list_ces_industries()\` to see all available industry filters.
 
 - current_year_only:
 
   Logical. If TRUE, downloads the current year file which contains all
-  states and industries for recent years (2006-present). Cannot be
-  combined with states or industry_filter. If FALSE (default), uses
-  other parameters.
+  states and industries for recent years, filtered to the past 12
+  months. Can be combined with states or industry_filter to apply
+  additional filtering. If FALSE (default), uses other parameters.
 
 - transform:
 
@@ -77,6 +78,14 @@ get_ces(
   Logical. Uses USE_BLS_CACHE environment variable, or defaults to
   FALSE. If TRUE, will download a cached file from BLS server and update
   cache if BLS server indicates an updated file.
+
+- user_agent:
+
+  Optional Character string to pass to the USER_AGENT HTML header of the
+  request from BLS. Supplying an e-mail address in this field helps
+  avoid 403 errors when downloading from the BLS. This value can also be
+  set by using the BLS_USER_AGENT environment variable instead, but is
+  provided here for convenience.
 
 ## Value
 
@@ -147,14 +156,9 @@ ces_data <- get_bls_data(ces_result)
 if (has_bls_issues(ces_result)) {
   print_bls_warnings(ces_result)
 }
-} # }
-# \donttest{
+
 # Complete dataset (slower - all states, industries, and years)
 # WARNING: This downloads a very large file and requires significant memory
 ces_all <- get_ces()
-#> Warning: There was 1 warning in `dplyr::mutate()`.
-#> ℹ In argument: `value = as.numeric(value)`.
-#> Caused by warning:
-#> ! NAs introduced by coercion
-# }
+} # }
 ```

@@ -1,4 +1,4 @@
-# Get standard BLS HTTP headers
+# Generate headers for BLS requests
 
 Returns a named character vector of HTTP headers required for BLS API
 requests. These headers mimic a standard browser to ensure compatibility
@@ -7,14 +7,18 @@ with BLS servers.
 ## Usage
 
 ``` r
-get_bls_headers(host = "download.bls.gov")
+get_bls_headers(host = "download.bls.gov", user_agent = NULL)
 ```
 
 ## Arguments
 
 - host:
 
-  The host to use in the Host header (default: "download.bls.gov")
+  The URL to use in the Host header (default: "download.bls.gov")
+
+- user_agent:
+
+  An optional character string to pass to the USER_AGENT header.
 
 ## Value
 
